@@ -260,6 +260,10 @@ p { margin: 0 0 1em; }
 .aviso--error { background: #fde8e6; color: #9b1c13; }
 .contacto__info { display: grid; gap: 20px; }
 .tarjeta-contacto { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio-g); padding: 28px; }
+.tarjeta-llamada { border-top: 4px solid var(--turq); }
+.formulario--llamada { grid-template-columns: 1fr; gap: 14px; }
+.llamada-directa { margin: 16px 0 0; font-size: .92rem; color: var(--suave); }
+.llamada-directa a { font-weight: 600; }
 .tarjeta-contacto ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .tarjeta-contacto li { display: flex; gap: 14px; align-items: center; }
 .tarjeta-contacto li > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(18, 181, 166, .12); color: var(--turq-osc); flex-shrink: 0; }

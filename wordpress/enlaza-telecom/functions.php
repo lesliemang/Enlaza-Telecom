@@ -13,6 +13,7 @@ define('ENLAZA_URI', get_template_directory_uri());
 require ENLAZA_DIR . '/inc/iconos.php';
 require ENLAZA_DIR . '/inc/personalizador.php';
 require ENLAZA_DIR . '/inc/contacto.php';
+require ENLAZA_DIR . '/inc/llamada.php';
 require ENLAZA_DIR . '/inc/activacion.php';
 
 add_action('after_setup_theme', function () {

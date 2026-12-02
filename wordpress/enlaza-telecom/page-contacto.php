@@ -66,6 +66,29 @@ $wa = preg_replace('/\D/', '', enlaza_opcion('whatsapp'));
     </div>
 
     <aside class="contacto__info">
+      <div class="tarjeta-contacto tarjeta-llamada" id="llamar">
+        <h3>Te llamamos ahora</h3>
+        <p>Escribe tu extensión y elige la sede: nuestra central llama a tu softphone y, al contestar, te conecta.</p>
+        <?php $ll = enlaza_estado_llamada(); if ($ll) : ?>
+          <div class="aviso aviso--<?php echo esc_attr($ll[0]); ?>" role="status"><div><?php echo esc_html($ll[1]); ?></div></div>
+        <?php endif; ?>
+        <form class="formulario formulario--llamada" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" novalidate>
+          <input type="hidden" name="action" value="enlaza_llamada">
+          <?php wp_nonce_field('enlaza_llamada', 'enlaza_nonce_llamada'); ?>
+          <div class="campo-trampa" aria-hidden="true"><label>Sitio web <input type="text" name="sitio_web" tabindex="-1" autocomplete="off"></label></div>
+          <label class="ancho"><span>Tu extensión <span class="req">*</span></span>
+            <input type="text" name="extension" inputmode="numeric" pattern="[12][0-9]{3}" maxlength="4" placeholder="Ej.: 2002" required></label>
+          <label class="ancho"><span>¿Con qué sede quieres hablar? <span class="req">*</span></span>
+            <select name="sede" required>
+              <?php foreach (ENLAZA_DESTINOS_LLAMADA as $k => $d) : ?>
+                <option value="<?php echo esc_attr($k); ?>"><?php echo esc_html($d['nombre'] . ' · ' . $d['exten']); ?></option>
+              <?php endforeach; ?>
+            </select></label>
+          <div class="ancho"><button class="boton boton--acento" type="submit"><?php echo enlaza_icono('telefono', 18); ?> Llámame</button></div>
+        </form>
+        <p class="llamada-directa"><small>¿Ya tienes softphone abierto? Llama directo:</small><br>
+          <a href="sip:7000@10.10.10.130">Matriz · IVR 7000</a> · <a href="sip:2001@10.10.10.131">Sucursal · Ventas 2001</a></p>
+      </div>
       <div class="tarjeta-contacto">
         <h3>Datos de contacto</h3>
         <ul>
