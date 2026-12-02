@@ -68,7 +68,7 @@ $wa = preg_replace('/\D/', '', enlaza_opcion('whatsapp'));
     <aside class="contacto__info">
       <div class="tarjeta-contacto tarjeta-llamada" id="llamar">
         <h3>Llámanos ahora</h3>
-        <p>Elige el área y se abrirá tu softphone llamando directo.</p>
+        <p>Elige el área: se abre Linphone y llama directo a esa extensión.</p>
         <?php
           $lineas = [
               ['2001', 'Ventas', 'Sucursal Riobamba', '10.10.10.131'],
@@ -79,7 +79,7 @@ $wa = preg_replace('/\D/', '', enlaza_opcion('whatsapp'));
         ?>
         <div class="botones-llamada">
           <?php foreach ($lineas as [$ext, $area, $sede, $pbx]) : ?>
-            <a class="boton-llamada" href="sip:<?php echo esc_attr($ext . '@' . $pbx); ?>">
+            <a class="boton-llamada" href="linphone-sip:<?php echo esc_attr($ext . '@' . $pbx); ?>">
               <span class="boton-llamada__icono"><?php echo enlaza_icono('telefono', 20); ?></span>
               <span><strong><?php echo esc_html($area); ?></strong><small><?php echo esc_html($sede . ' · ext. ' . $ext); ?></small></span>
             </a>
