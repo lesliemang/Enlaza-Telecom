@@ -14,13 +14,22 @@ if (!$usuario || !$nombre || !in_array($rol, ['admin', 'tecnico', 'consulta'], t
 }
 $CFG = require (getenv('PICE_CONFIG') ?: '/var/www/html/portal/config.php');
 
-echo "Contraseña para {$usuario}: ";
-system('stty -echo');
-$clave = trim((string)fgets(STDIN));
-system('stty echo');
-echo "\n";
+function leer_clave(string $texto): string
+{
+    echo $texto;
+    system('stty -echo');
+    $c = trim((string)fgets(STDIN));
+    system('stty echo');
+    echo "\n";
+    return $c;
+}
+$clave = leer_clave("Contraseña para {$usuario}: ");
 if (strlen($clave) < 8) {
     fwrite(STDERR, "La contraseña debe tener al menos 8 caracteres.\n");
+    exit(1);
+}
+if (leer_clave("Repita la contraseña: ") !== $clave) {
+    fwrite(STDERR, "Las contraseñas no coinciden. No se cambió nada.\n");
     exit(1);
 }
 
