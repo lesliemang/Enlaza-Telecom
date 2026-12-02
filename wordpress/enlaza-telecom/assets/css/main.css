@@ -261,9 +261,12 @@ p { margin: 0 0 1em; }
 .contacto__info { display: grid; gap: 20px; }
 .tarjeta-contacto { background: #fff; border: 1px solid var(--borde); border-radius: var(--radio-g); padding: 28px; }
 .tarjeta-llamada { border-top: 4px solid var(--turq); }
-.formulario--llamada { grid-template-columns: 1fr; gap: 14px; }
-.llamada-directa { margin: 16px 0 0; font-size: .92rem; color: var(--suave); }
-.llamada-directa a { font-weight: 600; }
+.botones-llamada { display: grid; gap: 10px; margin-top: 14px; }
+.boton-llamada { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border: 1.5px solid #d3dce7; border-radius: 14px; background: #fbfcfe; text-decoration: none; color: var(--azul); transition: border-color .2s, background .2s; }
+.boton-llamada:hover, .boton-llamada:focus-visible { border-color: var(--turq); background: #effaf8; }
+.boton-llamada strong { display: block; font-size: 1rem; }
+.boton-llamada small { display: block; color: var(--suave); font-size: .85rem; }
+.boton-llamada__icono { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--turq); color: #fff; }
 .tarjeta-contacto ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .tarjeta-contacto li { display: flex; gap: 14px; align-items: center; }
 .tarjeta-contacto li > span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(18, 181, 166, .12); color: var(--turq-osc); flex-shrink: 0; }
