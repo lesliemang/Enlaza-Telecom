@@ -26,6 +26,8 @@ Laboratorio en VMware Workstation, red NAT **VMnet8 10.10.10.0/24** (gateway 10.
 | `pbx2-sucursal` | Issabel 5 (Asterisk 20) | 10.10.10.131 | Ext. 2001 Ventas Riobamba, 2002 Proyectos Instalación |
 | Cliente | Windows (host) | 10.10.10.1 | Navegador, SSH/SCP, softphones, Wireshark |
 
+Cada VM tiene además un **segundo adaptador en modo puente** (`red-real`, DHCP, sin ruta por defecto) para que celulares y otros equipos de la red del aula lleguen al sitio web, al portal y a las centrales. Las IP de esa red cambian según el lugar: se muestran al iniciar sesión en cada VM (`/etc/profile.d/enlaza-ip.sh`). WordPress usa `WP_HOME`/`WP_SITEURL` dinámicos, así que responde con la IP por la que se le accede. Entre servidores y centrales se usa siempre la red NAT 10.10.10.0/24.
+
 Troncal SIP por IP entre centrales (`enlaza-matriz-sucursal` ⇄ `enlaza-sucursal-matriz`). Rutas salientes: PBX1 `2XXX` → PBX2; PBX2 `1XXX`, `120`, `7000` → PBX1.
 
 ## Estructura del repositorio
