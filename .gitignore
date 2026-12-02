@@ -1,0 +1,15 @@
+# Credenciales: nunca al repositorio
+portal/config.php
+wp-config.php
+*.env
+.my.cnf
+# Respaldos y capturas con datos
+*.sql.gz
+*.pcap
+*.tar
+
+# Archivos locales
+CREDENCIALES*.txt
+*.bak
+*.save
+

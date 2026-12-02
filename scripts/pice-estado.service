@@ -1,0 +1,12 @@
+[Unit]
+Description=ENLAZA Telecom - Recolector de estado de servicios para el Portal PICE
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/enlaza/scripts/pice_estado.sh
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

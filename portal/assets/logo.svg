@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 140" width="470" height="140">
+  <title>ENLAZA Telecom</title>
+  <!-- Isotipo: tres nodos enlazados (matriz, sucursal, cliente) -->
+  <g transform="translate(10,10)">
+    <rect x="0" y="0" width="120" height="120" rx="28" fill="#0F2A4A"/>
+    <path d="M34 82 L60 38 L86 82 Z" fill="none" stroke="#12B5A6" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M34 82 Q60 104 86 82" fill="none" stroke="#F5A524" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 9"/>
+    <circle cx="60" cy="38" r="12" fill="#FFFFFF"/>
+    <circle cx="34" cy="82" r="12" fill="#12B5A6"/>
+    <circle cx="86" cy="82" r="12" fill="#F5A524"/>
+  </g>
+  <text x="150" y="78" font-family="Poppins, Montserrat, Arial, sans-serif" font-weight="800" font-size="58" fill="#0F2A4A" letter-spacing="2">ENLAZA</text>
+  <text x="153" y="112" font-family="Poppins, Montserrat, Arial, sans-serif" font-weight="600" font-size="22" fill="#12B5A6" letter-spacing="9">TELECOM</text>
+</svg>

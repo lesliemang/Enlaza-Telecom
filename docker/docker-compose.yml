@@ -1,0 +1,18 @@
+# ENLAZA Telecom | Servicio en contenedor: Uptime Kuma
+# Monitor de disponibilidad (web, ping, puertos) de las centrales y equipos de clientes.
+# Uso:  cd /opt/enlaza/docker && docker compose up -d
+# Web:  http://<IP-servidor>:3001
+services:
+  kuma:
+    image: louislam/uptime-kuma:1
+    container_name: enlaza-kuma
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    volumes:
+      - kuma-datos:/app/data
+    environment:
+      - TZ=America/Guayaquil
+
+volumes:
+  kuma-datos:
