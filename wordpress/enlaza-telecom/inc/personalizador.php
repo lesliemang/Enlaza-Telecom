@@ -20,10 +20,10 @@ function enlaza_valores_por_defecto(): array
         'rol_1'             => 'Infraestructura y servidores',
         'integrante_2'      => 'Nombre Apellido',
         'rol_2'             => 'Portal y desarrollo de software',
-        'integrante_3'      => 'Nombre Apellido',
-        'rol_3'             => 'Telefonía IP y comunicaciones',
-        'integrante_4'      => 'Nombre Apellido',
-        'rol_4'             => 'Sitio web y experiencia de cliente',
+        'integrante_3'      => '',
+        'rol_3'             => '',
+        'integrante_4'      => '',
+        'rol_4'             => '',
     ];
 }
 

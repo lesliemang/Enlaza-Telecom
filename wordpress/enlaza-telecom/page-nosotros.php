@@ -50,8 +50,16 @@ enlaza_cabecera_pagina('Nosotros', 'Ingenieros que conectan empresas', 'Nacimos 
       <span class="etiqueta">Equipo</span>
       <h2>Las personas detrás de ENLAZA</h2>
     </div>
-    <div class="rejilla-4">
-      <?php for ($i = 1; $i <= 4; $i++) :
+    <?php
+      // Solo integrantes con nombre real (se omiten los vacíos y el texto de ejemplo)
+      $equipo = [];
+      for ($i = 1; $i <= 4; $i++) {
+          $n = trim((string)enlaza_opcion("integrante_$i"));
+          if ($n !== '' && $n !== 'Nombre Apellido') { $equipo[] = $i; }
+      }
+    ?>
+    <div class="<?php echo count($equipo) <= 2 ? 'rejilla-2' : 'rejilla-4'; ?>">
+      <?php foreach ($equipo as $i) :
           $nombre = enlaza_opcion("integrante_$i");
           $palabras = preg_split('/\s+/', trim($nombre));
           $iniciales = mb_strtoupper(mb_substr($palabras[0] ?? '', 0, 1) . mb_substr($palabras[1] ?? '', 0, 1));
@@ -61,7 +69,7 @@ enlaza_cabecera_pagina('Nosotros', 'Ingenieros que conectan empresas', 'Nacimos 
           <h3><?php echo esc_html($nombre); ?></h3>
           <p><?php echo esc_html(enlaza_opcion("rol_$i")); ?></p>
         </article>
-      <?php endfor; ?>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
